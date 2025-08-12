@@ -1,0 +1,14 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: telemetry-lab
+  region: us-east-1
+  version: "1.29"     
+
+managedNodeGroups:
+  - name: ng-workers
+    instanceType: t2.medium
+    desiredCapacity: 3
+    minSize: 3
+    maxSize: 4

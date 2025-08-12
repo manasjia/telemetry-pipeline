@@ -1,0 +1,29 @@
+# Disable Loki because you'll install it separately
+loki:
+  enabled: false
+
+# Enable Grafana
+grafana:
+  enabled: true
+  adminPassword: "admin123"
+
+# Prometheus Operator settings
+prometheusOperator:
+  createCustomResource: true
+
+# Prometheus scrape config managed by ServiceMonitors
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+
+# Create ServiceMonitor to scrape your otel-collector in telemetry namespace
+serviceMonitors:
+  - name: otel-collector
+    namespace: telemetry
+    selector:
+      matchLabels:
+        app: otel-collector
+    endpoints:
+      - port: "metrics" 
+        interval: 15s
+

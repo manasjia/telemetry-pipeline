@@ -1,0 +1,16 @@
+# custom-values.yaml
+
+prometheus:
+  prometheusSpec:
+    nodeSelector:
+      role-monitoring: "true"
+
+alertmanager:
+  alertmanagerSpec:
+    nodeSelector:
+      role-monitoring: "true"
+
+grafana:
+  nodeSelector:
+    role-monitoring: "true"
+

@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-collector
+  namespace: telemetry
+  labels:
+    app: otel-collector
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: otel-collector
+  template:
+    metadata:
+      labels:
+        app: otel-collector
+    spec:
+      nodeSelector:
+        role-otel: "true"
+      containers:
+        - name: otel-collector
+          image: otel/opentelemetry-collector-contrib:latest
+          command: ["/otelcol-contrib"]  
+          args: ["--config=/conf/collector-config.yaml"]
+          ports:
+            - containerPort: 4317
+            - containerPort: 55681
+            - containerPort: 9464
+              name: metrics
+          volumeMounts:
+            - name: config-volume
+              mountPath: /conf
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+      volumes:
+        - name: config-volume
+          configMap:
+            name: otel-collector-config
+
